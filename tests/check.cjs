@@ -9,7 +9,7 @@ vm.runInNewContext(fs.readFileSync(path.join(root, 'snapshot.js'), 'utf8'), snap
 const data = core.validate(JSON.parse(JSON.stringify(snapshotContext.window.SEATING_SNAPSHOT)));
 assert.equal(data.tables.length, 20);
 assert.equal(data.tables.reduce((s, t) => s + t.parties.reduce((n, p) => n + p.size, 0), 0), 200);
-for (const [name, table] of [['Fasan',2],['Ibiyemi',3],['Nathan Adair',2],['Akinpelumi',9],['Gabriel Adeneye',2],['Gbolade',2],['Longe',3]]) {
+for (const [name, table] of [['Fasan',2],['Ibiyemi',2],['Nathan Adair',3],['Mummy Doris',3],['Timothy Adeneye',17],['Akinpelumi',9],['Gabriel Adeneye',2],['Gbolade',2],['Longe',3]]) {
   assert.equal(core.search(data, name)[0].table, table, name);
 }
 assert.deepEqual(core.search(data, 'Falayes').map(p => p.table), [1, 4]);
@@ -21,7 +21,7 @@ assert.equal(core.search(data, 'Oyegoke')[0].table, 2);
 assert.equal(core.search(data, 'Dapo Akande + Wife')[0].name, 'Mr Dapo Akande and family');
 assert.equal(core.search(data, 'Idowu Alabi + Wife')[0].name, 'Mr Idowu Alabi and family');
 assert.equal(data.tables.flatMap(t=>t.parties).some(p=>/\+\s*wife/i.test(p.name)), false);
-assert.deepEqual(data.tables[1].parties.slice(0,3).map(p=>p.name), ['Reverend/ Reverend (Mrs) Oyegoke','Pastor Tayo Fasan','Pastor Gabriel Adeneye & Family']);
+assert.deepEqual(data.tables[1].parties.slice(0,3).map(p=>p.name), ['Reverend/ Reverend (Mrs) Oyegoke','Pastor Tayo Fasan','Pastor Gabriel and family']);
 assert.equal(core.search(data, 'Gabrel')[0].possible, true);
 assert.equal(core.search(data, '').length, 0);
 assert.equal(core.search(data, 'zzzzzzzzzz').length, 0);
