@@ -1,0 +1,46 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const core = require('../core.js');
+const snapshotContext = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(root, 'snapshot.js'), 'utf8'), snapshotContext);
+const data = core.validate(JSON.parse(JSON.stringify(snapshotContext.window.SEATING_SNAPSHOT)));
+assert.equal(data.tables.length, 20);
+assert.equal(data.tables.reduce((s, t) => s + t.parties.reduce((n, p) => n + p.size, 0), 0), 200);
+for (const [name, table] of [['Fasan',2],['Ibiyemi',3],['Nathan Adair',2],['Akinpelumi',5],['Gabriel Adeneye',2],['Gbolade',2],['Longe',3]]) {
+  assert.equal(core.search(data, name)[0].table, table, name);
+}
+assert.deepEqual(core.search(data, 'Falayes').map(p => p.table), [1, 6]);
+assert.equal(core.search(data, 'Gabrel')[0].possible, true);
+assert.equal(core.search(data, '').length, 0);
+assert.equal(core.search(data, 'zzzzzzzzzz').length, 0);
+const bad = JSON.parse(JSON.stringify(data)); bad.tables[0].parties[0].size = 1;
+assert.throws(() => core.validate(bad));
+const grid = Array.from({length:107}, () => Array(11).fill(''));
+data.tables.forEach((t, i) => {
+  const r=4+Math.floor(i/3)*15,c=i%3*4;
+  grid[r][c]='Table '+t.number;grid[r+1][c]='Guest / Family';grid[r+1][c+2]='People';
+  t.parties.forEach((p,n)=>{grid[r+2+n][c]=p.name;grid[r+2+n][c+1]='DO NOT EXPOSE CATEGORY';grid[r+2+n][c+2]=p.size;});
+});
+const aliasRows=[['Tayo','Pastor Tayo Fasan','2'],['Ambiguous Falaye','Falayes',''],['Falaye Guest A','Falayes','1']];
+let opened=0;
+const ctx={console:{error:()=>{}},SpreadsheetApp:{openById:()=>{opened++;return {getSheetByName:name=>name==='Wedding Seating Plan'?{getRange:()=>({getValues:()=>grid})}:name==='Guest Search Aliases'?{getLastRow:()=>aliasRows.length+1,getRange:()=>({getDisplayValues:()=>aliasRows})}:null};}},ContentService:{MimeType:{JSON:'json',JAVASCRIPT:'javascript'},createTextOutput:text=>({text,setMimeType(type){this.type=type;return this;}})}};
+vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'google-apps-script/Code.gs'),'utf8'),ctx);
+let response=JSON.parse(ctx.doGet({parameter:{}}).text);
+assert.equal(response.ok,true);
+assert.equal(response.data.source,'live');
+assert.equal(response.data.tables.length,20);
+assert.equal(JSON.stringify(response).includes('DO NOT EXPOSE'),false);
+assert.equal(core.search(core.validate(response.data),'Tayo')[0].table,2);
+assert.equal(core.search(core.validate(response.data),'Ambiguous Falaye').length,0);
+assert.equal(core.search(core.validate(response.data),'Falaye Guest A')[0].table,1);
+const validJSONP=ctx.doGet({parameter:{callback:'weddingSeatingCallback_123_1'}}).text;
+assert.ok(validJSONP.startsWith('weddingSeatingCallback_123_1('));
+const before=opened;
+assert.equal(JSON.parse(ctx.doGet({parameter:{callback:'alert(1)//'}}).text).ok,false);
+assert.equal(opened,before);
+grid[6][2]=1;
+assert.equal(JSON.parse(ctx.doGet({parameter:{}}).text).ok,false);
+console.log('PASS: approved assignments; 20 x 10 seats; names, aliases and typos; split family ambiguity; read-only feed; invalid totals and callbacks.');

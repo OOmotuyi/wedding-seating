@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#49213f">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="description" content="Find your table at Tolulope and Samuel's wedding.">
+  <title>Find your seat · Tolulope &amp; Samuel</title>
+  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="snapshot.js" defer></script>
+  <script src="core.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#guest-name">Skip to name search</a>
+<header class="topbar"><a class="brand" href="./" aria-label="Tolulope and Samuel home">T<span>&amp;</span>S</a><span class="occasion">THE WEDDING OF TOLULOPE &amp; SAMUEL</span><span class="date">12.29.26</span></header>
+<main>
+  <section class="welcome" aria-labelledby="page-title">
+    <svg class="botanical" aria-hidden="true" viewBox="0 0 700 300" fill="none"><g stroke="#ae8eae" stroke-width="1.1"><path d="M55 265C85 155 150 125 238 45M65 235C110 210 137 158 145 98M90 190C82 135 97 84 139 50M75 225C34 187 34 139 51 109"/><path d="M145 98Q106 78 112 42Q147 50 145 98ZM93 183Q51 177 54 144Q92 142 93 183ZM70 237Q27 230 28 193Q61 191 70 237ZM176 106Q168 64 206 58Q216 91 176 106ZM121 164Q153 164 160 129Q128 126 121 164ZM202 79Q204 40 239 34Q240 69 202 79Z"/></g><g stroke="#d6a8b5" stroke-width="1.2"><ellipse cx="78" cy="93" rx="23" ry="31" transform="rotate(-30 78 93)"/><ellipse cx="78" cy="93" rx="23" ry="31" transform="rotate(30 78 93)"/><ellipse cx="78" cy="93" rx="23" ry="31" transform="rotate(90 78 93)"/><circle cx="78" cy="93" r="11"/></g></svg>
+    <p class="eyebrow">DECEMBER 29, 2026 · WEBSTER, TEXAS</p>
+    <h1 id="page-title">A place for <em>you.</em></h1>
+    <p class="intro">We’re so glad you’re here.<br>Find your table and settle in for a beautiful celebration.</p>
+    <div class="search-panel">
+      <p class="small-title">FIND YOUR SEAT</p>
+      <form id="search-form" role="search">
+        <label for="guest-name">Your name or family name</label>
+        <div class="input-row"><input id="guest-name" type="search" placeholder="e.g. Ibiyemi or Fasan" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="100" aria-describedby="search-hint"><button class="primary" type="submit">Find my table <span aria-hidden="true">↗</span></button></div>
+        <p class="hint" id="search-hint">Try your surname or the name used for your family’s booking.</p>
+      </form>
+      <div id="results" aria-live="polite" aria-atomic="true"></div>
+      <div class="sync-line"><span id="sync-status" role="status">Loading seating list…</span><button type="button" class="text-button" id="refresh">Refresh</button></div>
+    </div>
+    <button class="browse-button" id="browse" type="button" aria-expanded="false" aria-controls="chart-section">View the seating chart <span aria-hidden="true">↓</span></button>
+  </section>
+  <section id="chart-section" class="chart-section" aria-labelledby="chart-title" hidden>
+    <div class="chart-top"><div><p class="eyebrow">TOGETHER IS A BEAUTIFUL PLACE TO BE</p><h2 id="chart-title">The seating chart</h2></div><button class="secondary" id="print" type="button">Print / save PDF</button></div>
+    <nav id="table-nav" class="table-nav" aria-label="Jump to a table"></nav>
+    <div class="chart-grid" id="chart"></div>
+  </section>
+  <section class="help"><span class="help-symbol" aria-hidden="true">♡</span><h2>A little help finding your place?</h2><p>If your name isn’t listed, try your family name.<br>Our ushers will be happy to help with anything else.</p></section>
+</main>
+<footer><p>Tolulope <em>&amp;</em> Samuel</p><span>WITH LOVE, ALWAYS · 29 DECEMBER 2026</span></footer>
+<noscript><p class="noscript">Please enable JavaScript to search the seating chart, or ask an usher for your table.</p></noscript>
+</body>
+</html>
