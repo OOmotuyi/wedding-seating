@@ -12,7 +12,7 @@ assert.equal(data.tables.reduce((s, t) => s + t.parties.reduce((n, p) => n + p.s
 for (const [name, table] of [['Fasan',2],['Ibiyemi',2],['Nathan Adair',3],['Mummy Doris',3],['Timothy Adeneye',17],['Akinpelumi',9],['Gabriel Adeneye',2],['Gbolade',2],['Longe',3]]) {
   assert.equal(core.search(data, name)[0].table, table, name);
 }
-assert.deepEqual(core.search(data, 'Falayes').map(p => p.table), [1, 4]);
+assert.deepEqual(core.search(data, 'Falayes').map(p => p.table), [1, 6]);
 assert.equal(core.search(data, 'Ibiyemi')[0].name, 'Mr Ibiyemi and family');
 assert.equal(core.search(data, "Adenekan's")[0].name, 'Mr Adenekan and family');
 assert.equal(core.search(data, 'Nathan Adair')[0].name, 'Nathan Adair');

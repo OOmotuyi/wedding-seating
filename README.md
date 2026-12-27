@@ -8,7 +8,7 @@ A static, mobile-friendly wedding seating search in deep plum, mauve violet, dus
 
 - Search by guest name, family name, part of a name or an approved alias.
 - View the matching table and the full seating chart.
-- Split bookings, such as Falayes at Tables 1 and 4, show both matches and direct the guest to an usher.
+- Split bookings, such as Falayes at Tables 1 and 6, show both matches and direct the guest to an usher.
 - Print or save the current on-page seating chart as a PDF.
 - No analytics or remote fonts; search text stays in the browser.
 
