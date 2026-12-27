@@ -1,40 +1,35 @@
 # Tolulope & Samuel · Find your seat
 
-Wedding seating search, styled in deep plum, mauve violet, dusty pink, lavender and lilac. No dependencies or build step.
+Guest webpage: https://oomotuyi.github.io/wedding-seating/
 
-Planned guest URL: https://oomotuyi.github.io/wedding-seating/
+A static, mobile-friendly wedding seating search in deep plum, mauve violet, dusty pink, lavender and lilac. No Google authorization, Apps Script, backend, build step or live connection is required.
 
-## Publish on GitHub Pages
+## Guest experience
 
-Repository **Settings → Pages → Build and deployment → Source: Deploy from a branch → main → /(root) → Save**. Wait for the Pages deployment to finish. Test the published URL before printing the QR code in `assets/seating-qr.svg`.
+- Search by guest name, family name, part of a name or an approved alias.
+- View the matching table and the full seating chart.
+- Split bookings, such as Falayes at Tables 1 and 6, show both matches and direct the guest to an usher.
+- Print or save the current on-page seating chart as a PDF.
+- No analytics or remote fonts; search text stays in the browser.
 
-## Connect live Google Sheet updates
+## Publish
 
-1. Open your wedding Google Sheet. Select **Extensions → Apps Script**.
-2. Replace the contents of **Code.gs** with [google-apps-script/Code.gs](google-apps-script/Code.gs) from this repository. Save the project as **Wedding Seating Lookup**.
-3. Select **Deploy → New deployment → Web app**. Set **Execute as: Me**, **Who has access: Anyone**. Authorize the Google account that already has access to the wedding workbook. The code only reads data, although Google's Spreadsheet service requests its standard spreadsheet permission.
-4. Copy the **Web app URL ending in /exec**. Send it back in this chat, or put it in `sourceUrl` in [config.js](config.js). Do not paste the editor URL or a deployment ID alone.
-5. Open the `/exec` URL in a signed-out/private browser window. It should return `ok: true` and seating data without asking guests to sign in. The webpage should then show **Live seating list**.
+GitHub Pages must use **Deploy from a branch → main → /(root)**. Commits to main trigger the Pages deployment. Wait for the **pages build and deployment** workflow to succeed, then test the guest URL.
 
-The web app publishes only guest/family labels, party sizes, table numbers and search aliases. Your workbook remains private. No phone numbers, categories, planning notes, other sheets, credentials or write operations are exposed by the feed.
+## Update the final seating list
 
-Until `sourceUrl` is configured and successfully tested, search uses the saved list and explicitly says **live updates not connected**. It must not be described as synchronized yet.
+This is an uploaded static list. Editing the Google Sheet does **not** automatically change the website.
 
-## Make seating changes
+When the final arrangement is supplied, update `snapshot.js` and its name aliases, run `node tests/check.cjs`, and increase the `snapshot.js` version query in `index.html`. Keep the Google Sheet, seating poster PDF and preview image aligned with that same arrangement. The QR code does not change as long as the webpage address stays the same.
 
-Edit the **Wedding Seating Plan** tab. Each table section has ten family/party rows and a **People** count. The feed validates exactly 20 tables of 10 guests; incomplete or invalid changes are not served as a successful update. Website visitors get fresh data when opening the page, returning to it, selecting Refresh, and once per minute while it is open. If a connection fails, the last good saved list is marked as a saved copy; guests are directed to an usher for confirmation.
+The current saved arrangement has **200 guests at 20 tables, exactly 10 per table**. Pastor Tayo Fasan, Pastor Gabriel Adeneye & Family, Gbolade, Reverend/Reverend (Mrs), and Nathan Adair are at Table 2. Longe, Ibiyemi, Ogunbowales and Ajiboye are at Table 3. Akinpelumi is at Table 5.
 
-Use **Guest Search Aliases** to link an individual name to a family booking. Column A is the individual/search name; B must match the chart label; C is the table number (required for a split family). Aliases do not add seats. The Falayes booking is split across Tables 1 and 6; searching the family name shows both tables and directs the guest to an usher. Add individual aliases once those names are confirmed. The generic **Friends** label at Table 8 also needs real names/aliases.
+## Files
 
-Search and the on-page full seating chart always use the same loaded dataset. **Print / save PDF** prints that current list. Separately saved poster PDFs/images are snapshots and need regeneration after future seating changes; editing this website does not automatically replace those saved files.
+- `snapshot.js`: seating-only public data and name aliases.
+- `core.js`: validation and lookup logic.
+- `app.js`, `index.html`, `style.css`: website.
+- `assets/seating-qr.svg`: QR linking to the fixed guest address.
+- `tests/check.cjs`: functional checks.
 
-## Files and checks
-
-- `index.html`, `style.css`, `core.js`, `app.js`: guest experience.
-- `snapshot.js`: checked seating-only fallback, containing 200 guests and 20 tables.
-- `config.js`: public feed URL; no secrets.
-- `google-apps-script/`: Google-side read-only feed.
-- `tests/check.cjs`: `node tests/check.cjs` tests lookup, split-family ambiguity, aliases, table totals, invalid edits and JSONP callback validation.
-- `assets/seating-qr.svg`: fixed link to the guest page; it does not encode the guest list. It remains valid when seating is changed at the same URL.
-
-No analytics or remote font services are used. Guest search text stays in the browser. `noindex` discourages indexing; this is a public guest-facing page, not an access-control mechanism.
+The static page contains only seating names, party sizes, table assignments and search aliases. It does not publish the wedding workbook, categories, phone numbers or planning notes. The `noindex` setting discourages search indexing; the guest page remains public.

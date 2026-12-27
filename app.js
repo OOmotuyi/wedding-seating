@@ -1,15 +1,9 @@
 (function () {
   'use strict';
   const core = window.SeatingCore;
-  const config = window.SEATING_CONFIG || {};
   const $ = id => document.getElementById(id);
   const input = $('guest-name');
-  let current, busy = false, live = false, sequence = 0, lastAttempt = 0;
-  const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-  function setStatus(text, connected) {
-    $('sync-status').textContent = text;
-    $('sync-status').className = connected ? 'sync-live' : '';
-  }
+  let current;
   function renderChart() {
     $('chart').replaceChildren(); $('table-nav').replaceChildren();
     for (const table of current.tables) {
@@ -44,47 +38,16 @@
       article.append(detail, badge); results.append(article);
     }
   }
-  function accept(payload) {
-    current = core.validate(payload); live = current.source === 'live'; renderChart(); renderResults();
-    if (live) {
-      const time = new Date(current.checkedAt);
-      setStatus('Live seating list · checked ' + (Number.isNaN(+time) ? 'just now' : time.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })), true);
-      try { localStorage.setItem('ts-seating-v1', JSON.stringify(current)); } catch (_) {}
-    }
-  }
-  function loadLive(url) {
-    if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url)) return Promise.reject(new Error('Live connection not configured'));
-    return new Promise((resolve, reject) => {
-      const callback = 'weddingSeatingCallback_' + Date.now() + '_' + (++sequence);
-      const script = document.createElement('script'); let timer;
-      const cleanup = () => { clearTimeout(timer); script.remove(); window[callback] = () => {}; setTimeout(() => { delete window[callback]; }, 60000); };
-      window[callback] = payload => { cleanup(); payload && payload.ok === true ? resolve(payload.data) : reject(new Error('Seating list not available')); };
-      script.onerror = () => { cleanup(); reject(new Error('Unable to connect')); };
-      timer = setTimeout(() => { cleanup(); reject(new Error('Connection timed out')); }, 15000);
-      script.src = url + '?callback=' + callback + '&checked=' + Date.now(); document.head.append(script);
-    });
-  }
-  async function refresh(manual = false) {
-    if (busy) return;
-    if (!config.sourceUrl) { setStatus('Saved seating copy · live updates not connected', false); return; }
-    busy = true; lastAttempt = Date.now(); $('refresh').disabled = true;
-    if (manual) setStatus('Checking the latest seating list…', false);
-    try { accept(await loadLive(config.sourceUrl)); }
-    catch (_) { live = false; setStatus(current ? 'Saved seating copy · unable to check updates. Please confirm with an usher.' : 'Unable to load seating. Please ask an usher.', false); }
-    finally { busy = false; $('refresh').disabled = false; }
-  }
   try {
-    let saved; try { saved = JSON.parse(localStorage.getItem('ts-seating-v1') || 'null'); } catch (_) {}
-    if (saved && (!window.SEATING_SNAPSHOT || saved.checkedAt > window.SEATING_SNAPSHOT.checkedAt)) { saved.source = 'snapshot'; accept(saved); }
-    else accept(window.SEATING_SNAPSHOT);
-    setStatus('Saved seating copy · checking for updates', false);
-  } catch (_) { setStatus('Unable to load seating. Please ask an usher.', false); }
+    current = core.validate(window.SEATING_SNAPSHOT);
+    renderChart();
+  } catch (_) {
+    const error = document.createElement('p'); error.className = 'result-message';
+    error.textContent = 'Unable to load seating. Please ask an usher for your table.';
+    $('results').append(error); input.disabled = true;
+  }
   $('search-form').addEventListener('submit', event => { event.preventDefault(); renderResults(); });
   let searchTimer; input.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(renderResults, 120); });
-  $('refresh').addEventListener('click', () => refresh(true));
   $('browse').addEventListener('click', () => { if ($('chart-section').hidden) showChart(); else { $('chart-section').hidden = true; $('browse').setAttribute('aria-expanded', 'false'); $('browse').textContent = 'View the seating chart ↓'; } });
   $('print').addEventListener('click', () => { showChart(); window.print(); });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastAttempt > 15000) refresh(); });
-  setInterval(() => { if (!document.hidden) refresh(); }, Math.max(30, Number(config.refreshSeconds) || 60) * 1000);
-  refresh();
 })();

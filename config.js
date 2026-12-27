@@ -1,1 +1,1 @@
-window.SEATING_CONFIG = { sourceUrl: "", refreshSeconds: 60, publishedUrl: "https://oomotuyi.github.io/wedding-seating/" };
+window.SEATING_CONFIG = { mode: "static", publishedUrl: "https://oomotuyi.github.io/wedding-seating/" };
