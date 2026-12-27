@@ -8,7 +8,7 @@ A static, mobile-friendly wedding seating search in deep plum, mauve violet, dus
 
 - Search by guest name, family name, part of a name or an approved alias.
 - View the matching table and the full seating chart.
-- Split bookings, such as Falayes at Tables 1 and 6, show both matches and direct the guest to an usher.
+- Split bookings, such as Falayes at Tables 1 and 4, show both matches and direct the guest to an usher.
 - Print or save the current on-page seating chart as a PDF.
 - No analytics or remote fonts; search text stays in the browser.
 
@@ -22,7 +22,7 @@ This is an uploaded static list. Editing the Google Sheet does **not** automatic
 
 When the final arrangement is supplied, update `snapshot.js` and its name aliases, run `node tests/check.cjs`, and increase the `snapshot.js` version query in `index.html`. Keep the Google Sheet, seating poster PDF and preview image aligned with that same arrangement. The QR code does not change as long as the webpage address stays the same.
 
-The current saved arrangement has **200 guests at 20 tables, exactly 10 per table**. Pastor Tayo Fasan, Pastor Gabriel Adeneye & Family, Gbolade, Reverend/Reverend (Mrs), and Nathan Adair are at Table 2. Longe, Ibiyemi, Ogunbowales and Ajiboye are at Table 3. Akinpelumi is at Table 5.
+The current saved arrangement has **200 guests at 20 tables, exactly 10 per table**. Pastor Tayo Fasan, Pastor Gabriel Adeneye & Family, Gbolade, Reverend/Reverend (Mrs), and Nathan Adair are at Table 2. Longe, Ibiyemi, Ogunbowales and Ajiboye are at Table 3. Akinpelumi is at Table 9.
 
 ## Files
 
