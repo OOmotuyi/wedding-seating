@@ -3,3 +3,26 @@
 @media(max-width:650px){.topbar{padding:18px 22px}.occasion{font-size:8px;letter-spacing:1px;max-width:150px;line-height:1.8;text-align:center}.date{font-size:9px}.welcome{padding:52px 18px 25px}.welcome>.eyebrow{font-size:8px;letter-spacing:1.6px}.botanical{left:-75px;width:500px;max-width:none;opacity:.3}h1{letter-spacing:-2.5px;font-size:56px}.intro{font-size:13px;margin-bottom:28px}.search-panel{padding:23px 20px}.input-row{display:block}.primary{width:100%;margin-top:10px;height:51px}.hint{font-size:10px}.sync-line{font-size:9px}.result-card{padding:19px 15px;grid-template-columns:1fr 80px}.result-card h2{font-size:21px}.table-badge{padding-left:10px}.table-badge strong{font-size:56px}.chart-section{padding:30px 20px 45px}.chart-top{align-items:start;flex-direction:column;gap:18px}.chart-top h2{font-size:34px}.chart-grid{grid-template-columns:1fr}.table-card li{font-size:21px}.help h2{font-size:24px}.help{padding:34px 20px}}
 @media(min-width:651px) and (max-width:900px){.chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @page{size:24in 36in;margin:.6in}@media print{body{background:white!important}.topbar,.welcome,.help,footer,.table-nav,.secondary,.skip,.noscript{display:none!important}.chart-section{display:block!important;max-width:none;margin:0;padding:0}.chart-top{display:block;text-align:center;margin-bottom:.6in}.chart-top h2{font-size:60pt}.chart-top .eyebrow{font-size:14pt}.chart-top:before{content:'Tolulope & Samuel';display:block;font:38pt Georgia,serif;margin-bottom:15pt;color:#49213f}.chart-grid{display:block;columns:3;column-gap:.55in}.table-card{break-inside:avoid;margin:0 0 .3in;padding:16pt 0;border-color:#d6a8b5}.table-card h3{font-size:32pt;margin-bottom:16pt}.table-card li{font-size:29pt;line-height:1.27}.chart-top:after{content:'December 29, 2026';display:block;font:13pt system-ui;margin-top:15pt}}
+
+@media screen {
+  .welcome { padding-top: 28px; }
+  .couple-photo {
+    display: block;
+    width: min(100%, 480px);
+    height: auto;
+    margin: 0 auto 22px;
+    border-radius: 4px;
+    outline: 1px solid var(--pink);
+    outline-offset: 5px;
+    box-shadow: 0 10px 28px #49213f12;
+  }
+  .welcome > .eyebrow { margin-bottom: 8px; }
+  .welcome h1 { font-size: clamp(42px, 6vw, 68px); margin-bottom: 12px; }
+  .welcome .intro { margin-bottom: 20px; }
+}
+@media screen and (max-width: 650px) {
+  .welcome { padding-top: 19px; }
+  .couple-photo { margin-bottom: 17px; max-width: 380px; }
+  .welcome .intro { line-height: 1.5; margin-bottom: 15px; }
+  .small-title { margin-bottom: 14px; }
+}
