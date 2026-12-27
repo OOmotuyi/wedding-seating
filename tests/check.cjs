@@ -9,7 +9,7 @@ vm.runInNewContext(fs.readFileSync(path.join(root, 'snapshot.js'), 'utf8'), snap
 const data = core.validate(JSON.parse(JSON.stringify(snapshotContext.window.SEATING_SNAPSHOT)));
 assert.equal(data.tables.length, 20);
 assert.equal(data.tables.reduce((s, t) => s + t.parties.reduce((n, p) => n + p.size, 0), 0), 200);
-for (const [name, table] of [['Ceiledh',3],['Banji',4],['Fasan',2],['Ibiyemi',9],['McCrutcheon',2],['Nathan Adair',5],['Mummy Doris',5],['Timothy Adeneye',17],['Korede',9],['Akinpelumi',9],['Gabriel Adeneye',2],['Gbolade',2],['Longe',5]]) {
+for (const [name, table] of [['Ceiledh',3],['Banji',4],['Fasan',2],['Busolami',18],['James Akinjide',17],['Ibiyemi',9],['McCrutcheon',2],['Nathan Adair',5],['Mummy Doris',5],['Timothy Adeneye',17],['Korede',9],['Akinpelumi',9],['Gabriel Adeneye',2],['Gbolade',2],['Longe',5]]) {
   assert.equal(core.search(data, name)[0].table, table, name);
 }
 assert.deepEqual(core.search(data, 'Falayes').map(p => p.table), [1, 6]);
