@@ -22,7 +22,7 @@ This is an uploaded static list. Editing the Google Sheet does **not** automatic
 
 When the final arrangement is supplied, update `snapshot.js` and its name aliases, run `node tests/check.cjs`, and increase the `snapshot.js` version query in `index.html`. Keep the Google Sheet, seating poster PDF and preview image aligned with that same arrangement. The QR code does not change as long as the webpage address stays the same.
 
-The current saved arrangement has **200 guests at 20 tables, exactly 10 per table**. Pastor Tayo Fasan, Pastor Gabriel Adeneye & Family, Gbolade, Reverend/Reverend (Mrs), and Nathan Adair are at Table 2. Longe, Ibiyemi, Ogunbowales and Ajiboye are at Table 3. Akinpelumi is at Table 9.
+The current arrangement seats **200 guests at 20 tables, exactly 10 per table**. Direct family members sit at Tables 1, 3, 4, 6 and 7. Pastors sit at Tables 2, 5, 8 and 9.
 
 ## Files
 
