@@ -51,3 +51,41 @@
   $('browse').addEventListener('click', () => { if ($('chart-section').hidden) showChart(); else { $('chart-section').hidden = true; $('browse').setAttribute('aria-expanded', 'false'); $('browse').textContent = 'View the seating chart ↓'; } });
   $('print').addEventListener('click', () => { showChart(); window.print(); });
 })();
+
+(() => {
+  const tabs = [...document.querySelectorAll('.event-tabs [role="tab"]')];
+  function renderTab() {
+    const program = location.hash === '#program' || (!location.hash && location.pathname.includes('/tolulope-and-samuel/'));
+    tabs.forEach((tab, index) => {
+      const active = index === (program ? 0 : 1);
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+    });
+    if (/^#table-\d+$/.test(location.hash)) {
+      if (document.getElementById('chart-section').hidden) document.getElementById('browse').click();
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    }
+  }
+  function selectTab(index) {
+    location.hash = index ? '#seating' : '#program';
+    renderTab();
+    tabs[index].focus({preventScroll:true});
+  }
+  tabs.forEach((tab,index) => {
+    tab.addEventListener('click', () => selectTab(index));
+    tab.addEventListener('keydown', event => {
+      const target = {ArrowLeft:1-index, ArrowRight:1-index, Home:0, End:1}[event.key];
+      if (typeof target !== 'number') return;
+      event.preventDefault();
+      selectTab(target);
+    });
+  });
+  document.querySelector('.seat-link').addEventListener('click', event => {
+    event.preventDefault();
+    selectTab(1);
+    document.getElementById('guest-name').focus();
+  });
+  window.addEventListener('hashchange', renderTab);
+  renderTab();
+})();
