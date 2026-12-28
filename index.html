@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <script>
+    if (location.hostname === 'oomotuyi.github.io' && location.pathname.startsWith('/wedding-seating/')) {
+      const tab = /^#(program|table-[0-9]+)$/.test(location.hash) ? location.hash : '#seating';
+      location.replace('/tolulope-and-samuel/' + tab);
+    }
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#49213f">
